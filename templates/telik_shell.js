@@ -20,9 +20,9 @@
           hub.modules['setting_'+name] = !!L.Storage.field(key);
         }});
       }
-      toggle('online','Фильмы и сериалы (подключить модуль)',defaults.online);
-      toggle('radio','Радио (подключить модуль)',defaults.radio);
-      toggle('tv','ТВ-плейлисты (подключить модуль)',defaults.tv);
+      toggle('online','Фильмы и сериалы (в разработке)',defaults.online);
+      toggle('radio','Радио (в разработке)',defaults.radio);
+      toggle('tv','ТВ-плейлисты (в разработке)',defaults.tv);
       L.SettingsApi.addParam({component:component,param:{name:'telik_hub_reset',type:'button'},field:{name:'Сбросить пресет ТЕЛИК'},onChange:function(){
         Object.keys(defaults).forEach(function(k){L.Storage.set('telik_hub_'+k,defaults[k]);});
         if (L.Noty && L.Noty.show) L.Noty.show('Настройки ТЕЛИК сброшены. Перезапустите Lampa.');
@@ -31,8 +31,7 @@
     return true;
   }
   hub.ready = ready;
-  if (root.Lampa) ready();
-  else {
+  if (!ready()) {
     var attempts=0;
     var timer=root.setInterval(function(){if(ready() || ++attempts>=40)root.clearInterval(timer);},250);
   }
