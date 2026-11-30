@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const s=fs.readFileSync('dist/telik-lampa.js','utf8');
+const values={},params=[];
+const Lampa={SettingsApi:{addComponent(x){assert(x.component)},addParam(x){params.push(x)}},Storage:{set(k,v){values[k]=v},field(k){return values[k]}}};
+const window={Lampa,setInterval(){return 1},clearInterval(){}};
+vm.runInNewContext(s,{window,console});
+assert(window.TelikLampaHub.initialized);
+assert(window.TelikLampaHub.modules.core);
+assert.strictEqual(params.length,4);
+params[3].onChange();
+assert.strictEqual(values.telik_hub_online,false);
+vm.runInNewContext(s,{window,console});
+assert.strictEqual(params.length,4);
+console.log('SMOKE PASS');

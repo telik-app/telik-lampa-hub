@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "id": "core",
+      "category": "helpers",
+      "enabled": true,
+      "path": "modules/core.js",
+      "sha256": "AUTO_LOCAL"
+    }
+  ]
+}
