@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "0.1.0-candidate",
+  "sha256": "ca1a91b8657240066b304ca2997e64365ccf6ed1f55555f5126f1419001fa12e",
+  "file": "telik-lampa.js",
+  "modules": [
+    {
+      "id": "core",
+      "sha256": "e4d19aa577b4bdb1c324fd1f96b7cefd9f3cc2d7e7ddc42c214f2a19a9c72884"
+    }
+  ],
+  "skipped": [],
+  "release_status": "candidate_not_device_verified"
+}
